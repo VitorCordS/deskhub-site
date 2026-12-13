@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeskHub — Open-Source PC Smart Display Ecosystem</title>
+  <meta name="description" content="Transforme um ESP8266 NodeMCU V3 em um Smart Display completo para o seu setup: Spotify API, YouTube Music, Discord RPC com avatares reais, Steam API, Monitor PC, Volume HUD, Pomodoro e Gato Interativo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-accent="cyan">
+  <div class="ambient-glow" id="ambientGlow"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="dhRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00d2ff" />
+              <stop offset="52%" stop-color="#5865f2" />
+              <stop offset="100%" stop-color="#ff2e4c" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0d111a" stroke="url(#dhRing)" stroke-width="3" />
+          <circle cx="32" cy="30" r="15" fill="none" stroke="url(#dhRing)" stroke-width="3.2" />
+          <polygon points="28,22.5 28,37.5 40.5,30" fill="#ffffff" />
+          <rect x="18" y="51" width="28" height="3.5" rx="1.75" fill="#232b3e" />
+          <rect x="18" y="51" width="18" height="3.5" rx="1.75" fill="#00d2ff" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">DeskHub</span>
+          <span class="brand-tag">OPEN SOURCE</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#models">Displays</a>
+        <a href="#features">Ecossistema</a>
+        <a href="#pinout">Pinagem</a>
+        <a href="#repos">Repositórios</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="#repos" class="btn btn-outline btn-sm">GitHub</a>
+        <a href="#ecosystem" class="btn btn-primary btn-sm">Baixar Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Interactive Live Hardware Simulator -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span>Open-Source · MIT License · ESP8266 NodeMCU V3</span>
+        </div>
+
+        <h1>
+          O Smart Display <span class="gradient-text">open-source</span> que faltava no seu setup.
+        </h1>
+
+        <p class="hero-sub">
+          Um único ecossistema construído do zero em C++, C# e WebExtensions. Conecte um ESP8266 de baixo custo a telas de <strong>1.8"</strong>, <strong>2.4" Touch + SD</strong> ou <strong>1.28" Redonda IPS</strong> e visualize Spotify, YouTube Music, Discord RPC, Steam, CPU/GPU, Volume HUD, Pomodoro e um gato pixel-art interativo — sem editar código para configurar o Wi-Fi.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#repos" class="btn btn-primary btn-lg">Explorar Repositórios</a>
+          <a href="#models" class="btn btn-secondary btn-lg">Comparar os 3 Displays</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>3 Displays</strong>
+            <span>Mini · Pro Touch · Circle</span>
+          </div>
+          <div class="metric">
+            <strong>126 KB</strong>
+            <span>Instalador Windows Nativo</span>
+          </div>
+          <div class="metric">
+            <strong>0 Código</strong>
+            <span>Wi-Fi por Touch ou Portal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator -->
+      <div class="hero-stage">
+        <div class="stage-card">
+          <div class="stage-toolbar">
+            <div class="hw-tabs" role="tablist" aria-label="Escolher hardware">
+              <button class="hw-tab active" data-hw="touch">Pro Touch 2.4"</button>
+              <button class="hw-tab" data-hw="circle">Circle 1.28"</button>
+              <button class="hw-tab" data-hw="mini">Mini 1.8"</button>
+            </div>
+            <span class="stage-res" id="stageRes">320×240 · ILI9341 + Touch + SD</span>
+          </div>
+
+          <div class="device-showcase">
+            <div class="hardware-shell" id="hwShell" data-hw="touch" data-screen="music">
+              <div class="circle-ring" id="circleRing"></div>
+
+              <!-- SCREEN: MUSIC -->
+              <div class="sim-screen sim-music">
+                <div class="sim-top-bar"></div>
+                <div class="sim-music-body">
+                  <div class="sim-cover">
+                    <div class="cover-art">
+                      <div class="cover-vinyl-glow"></div>
+                      <span>♫</span>
+                    </div>
+                  </div>
+                  <div class="sim-meta">
+                    <div class="sim-pill green">SPOTIFY HD</div>
+                    <div class="sim-track">Midnight City</div>
+                    <div class="sim-artist">M83 · Hurry Up, We're Dreaming</div>
+                    <div class="sim-prog"><div class="sim-prog-fill"></div></div>
+                    <div class="sim-time-row"><span>1:42</span><span>4:03</span></div>
+                    <div class="sim-touch-btns">
+                      <span>⏮</span><span class="active-play">❚❚</span><span>⏭</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCREEN: SPIN -->
+              <div class="sim-screen sim-spin">
+                <div class="spin-outer-ring">
+                  <div class="spin-disc-art">
+                    <div class="spin-label"></div>
+                    <div class="spin-hole"></div>
+                  </div>
+                </div>
+                <div class="spin-caption">Spin · Anel de Progresso 360°</div>
+              </div>
+
+              <!-- SCREEN: DISCORD -->
+              <div class="sim-screen sim-discord">
+                <div class="sim-top-bar purple"></div>
+                <div class="dc-header">
+                  <div class="dc-icons">
+                    <span class="dc-ico ok">🎤</span>
+                    <span class="dc-ico ok">🎧</span>
+                    <span class="dc-count">4 NA CALL</span>
+                  </div>
+                  <span class="dc-timer">42:18</span>
+                </div>
+                <div class="dc-channel">Squad Ranked</div>
+                <div class="dc-server">Servidor dos Cria</div>
+                <div class="dc-avatars">
+                  <div class="av speaking">V</div>
+                  <div class="av">L</div>
+                  <div class="av speaking">G</div>
+                  <div class="av muted">R</div>
+                </div>
+                <div class="dc-speaking-label">Falando: Vitor, Gui</div>
+              </div>
+
+              <!-- SCREEN: GAME -->
+              <div class="sim-screen sim-game">
+                <div class="sim-top-bar steam"></div>
+                <div class="game-body">
+                  <div class="game-cover-box">
+                    <div class="game-art">CS2</div>
+                    <div class="steam-ach-card">
+                      <div class="ach-top"><span>142h STEAM</span><strong>38/45</strong></div>
+                      <div class="ach-bar"><div style="width:84%"></div></div>
+                    </div>
+                  </div>
+                  <div class="game-info">
+                    <div class="sim-pill blue">STEAM API</div>
+                    <div class="sim-track">Counter-Strike 2</div>
+                    <div class="game-time">01h24</div>
+                    <div class="game-mini-stats">
+                      <div><span>CPU</span><b>44%</b></div>
+                      <div><span>GPU</span><b>78%</b></div>
+                      <div><span>TEMP</span><b class="warm">66°C</b></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCREEN: PC MONITOR -->
+              <div class="sim-screen sim-pc">
+                <div class="sim-top-bar cyan"></div>
+                <div class="pc-head"><span>DESKHUB PC</span><b class="cyan-txt">GPU 58°C</b></div>
+                <div class="pc-grid">
+                  <div class="pc-bars">
+                    <div class="pc-row"><span>CPU 38%</span><div class="led-bar"><i style="width:38%"></i></div></div>
+                    <div class="pc-row"><span>RAM 62%</span><div class="led-bar warn"><i style="width:62%"></i></div></div>
+                    <div class="pc-row"><span>GPU 51%</span><div class="led-bar green"><i style="width:51%"></i></div></div>
+                  </div>
+                  <div class="pc-spark">
+                    <svg viewBox="0 0 120 70" preserveAspectRatio="none">
+                      <polyline fill="none" stroke="#00d2ff" stroke-width="2.5" points="0,52 15,46 30,49 45,35 60,40 75,28 90,34 105,24 120,30" />
+                      <polyline fill="none" stroke="#1ed760" stroke-width="2" points="0,60 15,55 30,45 45,50 60,36 75,42 90,30 105,36 120,26" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCREEN: CLOCK + CAT -->
+              <div class="sim-screen sim-clock">
+                <div class="clock-time">
+                  <span id="simHm">12:30</span><span class="clock-sec" id="simSec">:45</span>
+                </div>
+                <div class="clock-sub">
+                  <span id="simDay">SUN 13</span>
+                  <span class="div">|</span>
+                  <span>☀ 24°C</span>
+                </div>
+                <div class="cat-stage">
+                  <div class="pixel-cat" title="Frajola Interativo">
+                    <div class="cat-ears"><span></span><span></span></div>
+                    <div class="cat-head"><i></i><i></i></div>
+                    <div class="cat-bib"></div>
+                  </div>
+                  <div class="cat-bubble">prrr~ ♥</div>
+                  <div class="cat-floor"></div>
+                </div>
+              </div>
+
+              <!-- SCREEN: TOUCH WI-FI KEYBOARD -->
+              <div class="sim-screen sim-wifi">
+                <div class="sim-top-bar green"></div>
+                <div class="wifi-kb-head">REDE: Setup_2.4GHz</div>
+                <div class="wifi-kb-input">********_</div>
+                <div class="wifi-kb-rows">
+                  <div class="kb-r"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div>
+                  <div class="kb-r"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div>
+                  <div class="kb-r"><span class="fn">ABC</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="del">⌫</span></div>
+                  <div class="kb-r"><span class="fn">123</span><span class="sp">ESPAÇO</span><span class="ok">CONECTAR</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-pills" role="tablist" aria-label="Escolher tela">
+            <button class="scr-pill active" data-screen="music" data-accent="green">Música</button>
+            <button class="scr-pill" data-screen="spin" data-accent="crimson">Spin 360°</button>
+            <button class="scr-pill" data-screen="discord" data-accent="discord">Discord RPC</button>
+            <button class="scr-pill" data-screen="game" data-accent="steam">Steam API</button>
+            <button class="scr-pill" data-screen="pc" data-accent="cyan">Monitor PC</button>
+            <button class="scr-pill" data-screen="clock" data-accent="crimson">Relógio + Gato</button>
+            <button class="scr-pill" data-screen="wifi" data-accent="green">Wi-Fi Touch</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority Pipeline -->
+    <section class="priority-band">
+      <div class="container">
+        <div class="priority-label">MOTOR DE PRIORIDADE AUTOMÁTICA (MODO AUTO)</div>
+        <div class="priority-flow">
+          <div class="p-step"><span>0</span><strong>Volume HUD &amp; Alertas</strong><small>~1.8s / 5s</small></div>
+          <div class="p-arrow">→</div>
+          <div class="p-step hi-green"><span>1</span><strong>Música</strong><small>Spotify &amp; YTM</small></div>
+          <div class="p-arrow">→</div>
+          <div class="p-step hi-purple"><span>2</span><strong>Discord RPC</strong><small>Call + Avatares</small></div>
+          <div class="p-arrow">→</div>
+          <div class="p-step hi-blue"><span>3</span><strong>Jogos Steam/PC</strong><small>Horas + Conquistas</small></div>
+          <div class="p-arrow">→</div>
+          <div class="p-step"><span>4</span><strong>Standby</strong><small>Relógio + Clima + Gato</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Hardware Models -->
+    <section class="section container" id="models">
+      <div class="section-head">
+        <span class="kicker">FAMÍLIA DE HARDWARE</span>
+        <h2>3 Displays. O mesmo ESP8266 NodeMCU V3.</h2>
+        <p>Comece com a telinha clássica de 1.8", evolua para a tela 2.4" Touch + SD Card ou monte um visor circular estilo smartwatch — todos funcionam automaticamente com o mesmo DeskHub Studio e extensão Firefox.</p>
+      </div>
+
+      <div class="models-grid">
+        <article class="model-card">
+          <div class="model-top">
+            <span class="badge">v2.8.0 · Clássico</span>
+            <span class="res-chip">160×128</span>
+          </div>
+          <h3>DeskHub Mini 1.8"</h3>
+          <p class="model-desc">Compacto, econômico e ultra-fluido a 160 MHz. Ideal para colar embaixo do monitor ou dentro do gabinete.</p>
+          <ul class="spec-list">
+            <li>Display 1.8" TFT SPI (<code>ST7735</code>)</li>
+            <li>6 modos musicais + letras sincronizadas</li>
+            <li>Discord RPC com faixa de avatares reais <code>152×38</code></li>
+            <li>Volume HUD, Pomodoro circular e Gato interativo</li>
+            <li>Wi-Fi Zero-Código (EEPROM + Captive Portal <code>/wifi</code>)</li>
+          </ul>
+          <a class="btn btn-outline full repo-link" data-repo="deskhub-display" href="https://github.com" target="_blank" rel="noopener">Ver código · Mini v2.8</a>
+        </article>
+
+        <article class="model-card featured">
+          <div class="featured-ribbon">MAIS COMPLETO</div>
+          <div class="model-top">
+            <span class="badge cyan">v3.1.0 · Flagship</span>
+            <span class="res-chip">320×240</span>
+          </div>
+          <h3>DeskHub Pro Touch 2.4"</h3>
+          <p class="model-desc">Experiência widescreen HD com toque na tela, leitor de cartão SD e teclado QWERTY completo para Wi-Fi.</p>
+          <ul class="spec-list">
+            <li>Display 2.4" SPI (<code>ILI9341</code>) + Touch (<code>XPT2046</code>) + SD</li>
+            <li><strong>Teclado QWERTY Touch</strong> na tela para conectar Wi-Fi</li>
+            <li>Gestos Swipe, controles <code>⏮ ❚❚ ⏭</code> e Mute/Deafen Touch</li>
+            <li>Cache instantâneo de capas + Galeria de Wallpapers no SD</li>
+            <li>Sparkline CPU/GPU + Card Steam Conquistas + Quarto do Gato 4×</li>
+          </ul>
+          <a class="btn btn-primary full repo-link" data-repo="deskhub-v3-touch" href="https://github.com" target="_blank" rel="noopener">Ver código · Pro Touch v3.1</a>
+        </article>
+
+        <article class="model-card">
+          <div class="model-top">
+            <span class="badge purple">v1.1.0 · Round</span>
+            <span class="res-chip">240×240</span>
+          </div>
+          <h3>DeskHub Circle 1.28"</h3>
+          <p class="model-desc">Visual minimalista circular IPS estilo smartwatch ou gauge automotivo — com anel de progresso 360° em volta do vidro.</p>
+          <ul class="spec-list">
+            <li>Display Redondo 1.28" IPS SPI (<code>GC9A01</code>, 7 fios)</li>
+            <li>Capa Spin <code>Ø216 px</code> e Vinil LP preenchendo o vidro</li>
+            <li>Monitor PC Automotivo com 3 arcos concêntricos</li>
+            <li>Volume HUD 360° + Pomodoro 360° + Mostrador 60 ticks</li>
+            <li>Wi-Fi Zero-Código (EEPROM + Captive Portal circular)</li>
+          </ul>
+          <a class="btn btn-outline full repo-link" data-repo="deskhub-circle" href="https://github.com" target="_blank" rel="noopener">Ver código · Circle v1.1</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ecosystem Bento Grid -->
+    <section class="section container" id="features">
+      <div class="section-head">
+        <span class="kicker">ECOSSISTEMA COMPLETO</span>
+        <h2>Software nativo, APIs oficiais e zero fricção.</h2>
+        <p>Não é apenas um sketch Arduino: o DeskHub combina firmware otimizado, aplicativo Windows nativo com instalador oficial e extensão Firefox inteligente.</p>
+      </div>
+
+      <div class="bento-grid" id="ecosystem">
+        <div class="bento-card span-2">
+          <span class="bento-tag green">DESKTOP STUDIO + INSTALADOR</span>
+          <h3>DeskHub Studio v2.8 para Windows</h3>
+          <p>Aplicativo nativo em C# (apenas <strong>101 KB</strong>, zero Electron/bloat!) com interface Sidebar Dark-Mode, gauges CPU/RAM/GPU em tempo real, auto-descoberta do ESP na rede, atalhos globais (<code>Ctrl+Alt+T/P/C/M/B</code>) e instalador oficial <code>DeskHub_Setup_v2.8.0.exe</code> (<strong>126,5 KB</strong>) com registro em Aplicativos do Windows e desinstalador.</p>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-tag crimson">FIREFOX ADD-ON</span>
+          <h3>DeskHub Bridge v3.0</h3>
+          <p>Uma única extensão unificada que detecta automaticamente Mini, Pro Touch ou Circle via <code>/ping</code>, muda o preview ao vivo e envia YouTube Music, Spotify Web e letras LRCLIB.</p>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-tag green">SPOTIFY PKCE</span>
+          <h3>Spotify Official Web API</h3>
+          <p>OAuth2 PKCE seguro (sem Client Secret!). Funciona com Spotify Desktop, Celular, TV e Web — sem precisar manter aba do navegador aberta.</p>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-tag purple">DISCORD IPC</span>
+          <h3>Discord Local RPC Oficial</h3>
+          <p>Lê diretamente do pipe local <code>discord-ipc-0</code>: nome da call, servidor, microfone/fone mutado e avatares reais em RGB565 com anel verde em quem fala.</p>
+        </div>
+
+        <div class="bento-card">
+          <span class="bento-tag blue">STEAM WEB API</span>
+          <h3>Horas &amp; Conquistas ao Vivo</h3>
+          <p>Detecta jogos Steam e 30+ títulos PC (Valorant, LoL, GTA V, Fortnite...) e puxa da API oficial da Steam suas horas totais e barra de conquistas (%).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pinout Section -->
+    <section class="section container" id="pinout">
+      <div class="section-head">
+        <span class="kicker">HARDWARE &amp; MONTAGEM</span>
+        <h2>Pinagem Plug &amp; Play no NodeMCU V3</h2>
+        <p>Todos os 3 modelos compartilham o mesmo barramento SPI rápido (<code>27 MHz</code>) do ESP8266.</p>
+      </div>
+
+      <div class="pinout-box">
+        <div class="pinout-tabs">
+          <button class="pin-tab active" data-pin="touch">Pro Touch 2.4" + SD</button>
+          <button class="pin-tab" data-pin="mini">Mini 1.8" (ST7735)</button>
+          <button class="pin-tab" data-pin="circle">Circle 1.28" (GC9A01)</button>
+        </div>
+
+        <div class="pin-table-wrap" id="pinTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- All 5 Open-Source Repositories -->
+    <section class="section container" id="repos">
+      <div class="section-head">
+        <span class="kicker">CÓDIGO ABERTO · MIT</span>
+        <h2>Os 5 Repositórios do Ecossistema DeskHub</h2>
+        <p>100% open-source, documentados, sem credenciais embarcadas e prontos para clonar, compilar ou contribuir.</p>
+      </div>
+
+      <div class="repos-grid">
+        <a class="repo-card repo-link" data-repo="deskhub-display" href="https://github.com" target="_blank" rel="noopener">
+          <div class="repo-head"><strong>deskhub-display</strong><span>v2.8.0</span></div>
+          <p>Firmware DeskHub Mini 1.8" (ST7735) + DeskHub Studio Windows + Instalador.</p>
+          <div class="repo-meta"><em>C++ / ESP8266</em><em>C# WinForms</em></div>
+        </a>
+
+        <a class="repo-card repo-link" data-repo="deskhub-v3-touch" href="https://github.com" target="_blank" rel="noopener">
+          <div class="repo-head"><strong>deskhub-v3-touch</strong><span>v3.1.0</span></div>
+          <p>Firmware DeskHub Pro Touch 2.4" (ILI9341 + XPT2046 + SD) com Teclado QWERTY Wi-Fi.</p>
+          <div class="repo-meta"><em>C++ / Touch + SD</em><em>320×240</em></div>
+        </a>
+
+        <a class="repo-card repo-link" data-repo="deskhub-circle" href="https://github.com" target="_blank" rel="noopener">
+          <div class="repo-head"><strong>deskhub-circle</strong><span>v1.1.0</span></div>
+          <p>Firmware DeskHub Circle 1.28" Redondo (GC9A01) com Volume/Pomodoro 360° e Arcos PC.</p>
+          <div class="repo-meta"><em>C++ / GC9A01</em><em>240×240 IPS</em></div>
+        </a>
+
+        <a class="repo-card repo-link" data-repo="deskhub-bridge" href="https://github.com" target="_blank" rel="noopener">
+          <div class="repo-head"><strong>deskhub-bridge</strong><span>v3.0.1</span></div>
+          <p>Extensão Firefox unificada com auto-detecção de hardware, preview dinâmico e LRCLIB.</p>
+          <div class="repo-meta"><em>JavaScript</em><em>Mozilla AMO</em></div>
+        </a>
+
+        <a class="repo-card repo-link" data-repo="deskhub-site" href="https://github.com" target="_blank" rel="noopener">
+          <div class="repo-head"><strong>deskhub-site</strong><span>Pages</span></div>
+          <p>Esta landing page interativa open-source com simulador ao vivo dos 3 displays.</p>
+          <div class="repo-meta"><em>HTML5 / CSS3</em><em>GitHub Pages</em></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>DeskHub Open-Source</strong> · Criado com ESP8266, C++, C# e WebExtensions.
+      </div>
+      <div>Licença MIT · Contribuições e PRs são bem-vindos!</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
