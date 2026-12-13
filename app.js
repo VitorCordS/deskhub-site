@@ -2,7 +2,7 @@
 const GITHUB_USER = "VitorCordS";
 
 const HW_INFO = {
-  touch:  "320×240 · ILI9341 + Touch + SD",
+  touch:  "320×240 · ST7789V / ILI9341 + Touch + SD",
   circle: "240×240 · GC9A01 IPS Redondo",
   mini:   "160×128 · ST7735 Clássico"
 };
@@ -12,7 +12,7 @@ const PINOUTS = {
     ["SCK + T_CLK + SD_SCK",  "D5 (GPIO14)", "Clock SPI compartilhado (Display + Touch + SD)"],
     ["MOSI + T_DIN + SD_MOSI","D7 (GPIO13)", "Dados SPI MOSI compartilhado"],
     ["MISO + T_DO + SD_MISO", "D6 (GPIO12)", "Dados SPI MISO (leitura do Touch e SD)"],
-    ["CS (Display)",          "D8 (GPIO15)", "Chip Select da tela ILI9341"],
+    ["CS (Display)",          "D8 (GPIO15)", "Chip Select da tela ST7789V / ILI9341"],
     ["DC (Data/Command)",     "D2 (GPIO4)",  "Controle de dados/comandos"],
     ["RESET",                 "D1 (GPIO5)",  "Reset da tela"],
     ["T_CS (Touch)",          "D0 (GPIO16)", "Chip Select do XPT2046 (sem conflito de boot)"],
